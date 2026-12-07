@@ -22,6 +22,72 @@ int is_mul(int M, int N, int A[N][M], int B[M][N], int C[N][N]);
 char mul_submit_desc[] = "Multiply submission";
 void mul_submit(int M, int N, int A[N][M], int B[M][N], int C[N][N])
 {
+    int s00, s01, s02, s03;
+    int s10, s11, s12, s13;
+    int s20, s21, s22, s23;
+    int a0, a1, a2, v;
+
+    for (int i = 0; i < N; i += 3) {
+        for (int j = 0; j < N; j += 4) {
+            s00 = s01 = s02 = s03 = 0;
+            s10 = s11 = s12 = s13 = 0;
+            s20 = s21 = s22 = s23 = 0;
+            for (int k = 0; k < M; k++) {
+                a0 = A[i][k];
+                a1 = i + 1 < N ? A[i + 1][k] : 0;
+                a2 = i + 2 < N ? A[i + 2][k] : 0;
+
+                v = B[k][j];
+                s00 += a0 * v;
+                s10 += a1 * v;
+                s20 += a2 * v;
+                if (j + 1 < N) {
+                    v = B[k][j + 1];
+                    s01 += a0 * v;
+                    s11 += a1 * v;
+                    s21 += a2 * v;
+                }
+                if (j + 2 < N) {
+                    v = B[k][j + 2];
+                    s02 += a0 * v;
+                    s12 += a1 * v;
+                    s22 += a2 * v;
+                }
+                if (j + 3 < N) {
+                    v = B[k][j + 3];
+                    s03 += a0 * v;
+                    s13 += a1 * v;
+                    s23 += a2 * v;
+                }
+            }
+
+            C[i][j] = s00;
+            if (j + 1 < N)
+                C[i][j + 1] = s01;
+            if (j + 2 < N)
+                C[i][j + 2] = s02;
+            if (j + 3 < N)
+                C[i][j + 3] = s03;
+            if (i + 1 < N) {
+                C[i + 1][j] = s10;
+                if (j + 1 < N)
+                    C[i + 1][j + 1] = s11;
+                if (j + 2 < N)
+                    C[i + 1][j + 2] = s12;
+                if (j + 3 < N)
+                    C[i + 1][j + 3] = s13;
+            }
+            if (i + 2 < N) {
+                C[i + 2][j] = s20;
+                if (j + 1 < N)
+                    C[i + 2][j + 1] = s21;
+                if (j + 2 < N)
+                    C[i + 2][j + 2] = s22;
+                if (j + 3 < N)
+                    C[i + 2][j + 3] = s23;
+            }
+        }
+    }
 }
 
 /*
